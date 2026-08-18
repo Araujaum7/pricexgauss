@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Price x Gauss</title>
+    <meta name="description" content="Calculadora comparativa de financiamento entre os métodos Price e Gauss.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="container">
+        <header class="header">
+            <h1>Calculadora <span>Price x Gauss</span></h1>
+            <p>Compare as parcelas e o cronograma de amortização do seu contrato.</p>
+        </header>
+
+        <section class="calculator-grid">
+            <div class="input-panel glass-panel">
+                <h2>Dados do Contrato</h2>
+                <form id="calc-form">
+                    <div class="form-group">
+                        <label for="vp">Saldo Devedor (R$)</label>
+                        <input type="number" id="vp" name="vp" step="0.01" min="0" required placeholder="Ex: 5000.00">
+                    </div>
+                    <div class="form-group">
+                        <label for="n">Prazo (Meses)</label>
+                        <input type="number" id="n" name="n" step="1" min="1" required placeholder="Ex: 12">
+                    </div>
+                    <div class="form-group">
+                        <label for="i">Taxa de Juros Mensal (%)</label>
+                        <input type="number" id="i" name="i" step="0.01" min="0" required placeholder="Ex: 1.20">
+                    </div>
+                    <button type="submit" class="btn-calculate">Calcular</button>
+                </form>
+            </div>
+
+            <div class="summary-panel">
+                <div class="result-card gauss-card glass-panel">
+                    <h3>Prestação Gauss</h3>
+                    <div class="value" id="res-gauss">R$ 0,00</div>
+                </div>
+                <div class="result-card price-card glass-panel">
+                    <h3>Prestação Price</h3>
+                    <div class="value" id="res-price">R$ 0,00</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tables-section" id="tables-section" style="display: none;">
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="gauss-tab">Tabela Gauss</button>
+                <button class="tab-btn" data-tab="price-tab">Tabela Price</button>
+            </div>
+
+            <div class="tab-content active glass-panel" id="gauss-tab">
+                <div class="table-responsive">
+                    <table id="table-gauss">
+                        <thead>
+                            <tr>
+                                <th>Parcela</th>
+                                <th>Prestação (R$)</th>
+                                <th>Juros (R$)</th>
+                                <th>Amortização (R$)</th>
+                                <th>Saldo Devedor (R$)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Preenchido via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="tab-content glass-panel" id="price-tab">
+                <div class="table-responsive">
+                    <table id="table-price">
+                        <thead>
+                            <tr>
+                                <th>Parcela</th>
+                                <th>Prestação (R$)</th>
+                                <th>Juros (R$)</th>
+                                <th>Amortização (R$)</th>
+                                <th>Saldo Devedor (R$)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Preenchido via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
