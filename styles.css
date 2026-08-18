@@ -1,15 +1,15 @@
 :root {
-    --bg-dark: #0f172a;
-    --bg-panel: rgba(30, 41, 59, 0.7);
-    --primary-color: #3b82f6;
-    --primary-hover: #2563eb;
-    --accent-gauss: #10b981; /* Green */
-    --accent-price: #8b5cf6; /* Purple */
-    --text-main: #f8fafc;
-    --text-muted: #94a3b8;
-    --border-glass: rgba(255, 255, 255, 0.1);
-    --border-glass-hover: rgba(255, 255, 255, 0.2);
-    --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    --bg-main: #f8f9fc;
+    --bg-panel: rgba(255, 255, 255, 0.85);
+    --primary-color: #5b21b6; /* Deep Purple from logo */
+    --primary-hover: #4c1d95;
+    --accent-gauss: #7c3aed; /* Vibrant Purple */
+    --accent-price: #8b5cf6; /* Light Purple */
+    --text-main: #1e1b4b; /* Dark indigo for text */
+    --text-muted: #475569;
+    --border-glass: rgba(91, 33, 182, 0.15);
+    --border-glass-hover: rgba(91, 33, 182, 0.3);
+    --shadow-glass: 0 8px 32px 0 rgba(30, 27, 75, 0.08);
 }
 
 * {
@@ -20,15 +20,15 @@
 }
 
 body {
-    background-color: var(--bg-dark);
+    background-color: var(--bg-main);
     color: var(--text-main);
     min-height: 100vh;
     display: flex;
     justify-content: center;
     padding: 2rem;
     background-image: 
-        radial-gradient(circle at 15% 50%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
-        radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.15) 0%, transparent 50%);
+        radial-gradient(circle at 15% 50%, rgba(124, 58, 237, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 85% 30%, rgba(91, 33, 182, 0.05) 0%, transparent 50%);
 }
 
 .container {
@@ -42,12 +42,25 @@ body {
 .header {
     text-align: center;
     margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.logo-container {
+    margin-bottom: 1rem;
+}
+
+.logo {
+    max-width: 150px;
+    height: auto;
 }
 
 .header h1 {
     font-size: 2.5rem;
-    font-weight: 700;
+    font-weight: 800;
     margin-bottom: 0.5rem;
+    color: var(--text-main);
 }
 
 .header h1 span {
@@ -69,11 +82,12 @@ body {
     border-radius: 16px;
     padding: 2rem;
     box-shadow: var(--shadow-glass);
-    transition: border-color 0.3s ease;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .glass-panel:hover {
     border-color: var(--border-glass-hover);
+    box-shadow: 0 12px 40px 0 rgba(30, 27, 75, 0.12);
 }
 
 .calculator-grid {
@@ -85,7 +99,8 @@ body {
 .input-panel h2 {
     font-size: 1.5rem;
     margin-bottom: 1.5rem;
-    font-weight: 600;
+    font-weight: 700;
+    color: var(--primary-color);
 }
 
 .form-group {
@@ -97,7 +112,7 @@ body {
     margin-bottom: 0.5rem;
     color: var(--text-muted);
     font-size: 0.9rem;
-    font-weight: 500;
+    font-weight: 600;
 }
 
 .form-group input {
@@ -105,16 +120,17 @@ body {
     padding: 0.8rem 1rem;
     border-radius: 8px;
     border: 1px solid var(--border-glass);
-    background: rgba(15, 23, 42, 0.6);
+    background: rgba(255, 255, 255, 0.9);
     color: var(--text-main);
     font-size: 1rem;
+    font-weight: 500;
     outline: none;
     transition: all 0.3s ease;
 }
 
 .form-group input:focus {
     border-color: var(--primary-color);
-    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+    box-shadow: 0 0 0 3px rgba(91, 33, 182, 0.15);
 }
 
 .btn-calculate {
@@ -122,21 +138,23 @@ body {
     padding: 1rem;
     border: none;
     border-radius: 8px;
-    background: var(--primary-color);
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-gauss));
     color: white;
     font-size: 1.1rem;
     font-weight: 600;
     cursor: pointer;
-    transition: background 0.3s ease, transform 0.1s ease;
+    transition: background 0.3s ease, transform 0.1s ease, box-shadow 0.3s ease;
     margin-top: 1rem;
+    box-shadow: 0 4px 15px rgba(91, 33, 182, 0.3);
 }
 
 .btn-calculate:hover {
-    background: var(--primary-hover);
+    box-shadow: 0 6px 20px rgba(91, 33, 182, 0.4);
+    transform: translateY(-2px);
 }
 
 .btn-calculate:active {
-    transform: scale(0.98);
+    transform: translateY(0);
 }
 
 .summary-panel {
@@ -157,8 +175,9 @@ body {
     position: absolute;
     top: 0;
     left: 0;
-    width: 4px;
+    width: 6px;
     height: 100%;
+    border-radius: 6px 0 0 6px;
 }
 
 .gauss-card::before {
@@ -173,12 +192,12 @@ body {
     font-size: 1.1rem;
     color: var(--text-muted);
     margin-bottom: 0.5rem;
-    font-weight: 500;
+    font-weight: 600;
 }
 
 .result-card .value {
     font-size: 2.2rem;
-    font-weight: 700;
+    font-weight: 800;
 }
 
 .gauss-card .value {
@@ -200,7 +219,7 @@ body {
 }
 
 .tab-btn {
-    background: rgba(30, 41, 59, 0.7);
+    background: rgba(255, 255, 255, 0.5);
     border: 1px solid var(--border-glass);
     color: var(--text-muted);
     padding: 0.8rem 1.5rem;
@@ -212,8 +231,9 @@ body {
 }
 
 .tab-btn:hover {
-    color: var(--text-main);
+    color: var(--primary-color);
     border-color: var(--border-glass-hover);
+    background: rgba(255, 255, 255, 0.8);
 }
 
 .tab-btn.active {
@@ -242,15 +262,16 @@ table {
 }
 
 th, td {
-    padding: 1rem;
+    padding: 1.2rem 1rem;
     border-bottom: 1px solid var(--border-glass);
 }
 
 th {
     text-align: right;
-    color: var(--text-muted);
-    font-weight: 600;
-    font-size: 0.9rem;
+    color: var(--primary-color);
+    font-weight: 700;
+    font-size: 0.95rem;
+    background-color: rgba(91, 33, 182, 0.03);
 }
 
 th:first-child, td:first-child {
@@ -262,7 +283,7 @@ tbody tr {
 }
 
 tbody tr:hover {
-    background-color: rgba(255, 255, 255, 0.03);
+    background-color: rgba(91, 33, 182, 0.05);
 }
 
 @keyframes fadeIn {
